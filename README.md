@@ -1,5 +1,7 @@
 # Terbilang Rupiah
 
+🌐 **Coba langsung: https://rafiedotid.github.io/terbilang-rupiah/**
+
 Ubah angka menjadi kata Bahasa Indonesia dan format mata uang Rupiah. Contoh: `1500000` menjadi "satu juta lima ratus ribu rupiah" dan `Rp1.500.000`.
 
 Cocok untuk kwitansi, invoice, dan dokumen resmi berbahasa Indonesia.
