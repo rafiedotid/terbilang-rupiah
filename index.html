@@ -6,60 +6,93 @@
 <title>Terbilang Rupiah — Ubah Angka Jadi Kata Bahasa Indonesia</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f6fb;color:#1c2433;min-height:100vh;padding:24px 16px}
-.container{max-width:640px;margin:0 auto}
-h1{font-size:26px;margin-bottom:6px}
-p.sub{color:#5a6577;margin-bottom:24px}
-.card{background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,30,60,.05)}
-label{display:block;font-weight:600;margin-bottom:8px}
-input[type=text]{width:100%;padding:12px 14px;font-size:18px;border:2px solid #cbd5e1;border-radius:10px;outline:none}
-input[type=text]:focus{border-color:#2563eb}
-.hint{font-size:13px;color:#7a8598;margin-top:6px}
-.result{font-size:18px;line-height:1.6}
-.result .big{font-size:22px;font-weight:700;color:#0f766e;text-transform:capitalize}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-button{padding:11px 18px;font-size:15px;font-weight:600;border:none;border-radius:10px;cursor:pointer}
-.btn-primary{background:#2563eb;color:#fff}
-.btn-secondary{background:#e8edf5;color:#1c2433}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;min-height:100vh;background:linear-gradient(180deg,#7b83f6 0%,#8f93f7 35%,#a5a8f8 65%,#b3a9f5 100%);padding:0 0 32px}
+.topbar{display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto;padding:18px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.5px}
+.brand .logo{width:40px;height:40px;border-radius:12px;background:#fff;color:#6d6ff2;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;box-shadow:0 4px 14px rgba(30,30,120,.25)}
+.brand span b{color:#fff}
+.brand span i{font-style:normal;color:#dfe1ff}
+.pill{border:none;cursor:pointer;font-weight:700;font-size:15px;padding:11px 22px;border-radius:12px}
+.pill-white{background:#fff;color:#1c2433;box-shadow:0 4px 14px rgba(30,30,120,.18)}
+.pill-grad{background:linear-gradient(135deg,#6d6ff2,#9d7bfa);color:#fff;box-shadow:0 4px 14px rgba(30,30,120,.28)}
+.hero{max-width:720px;margin:0 auto;padding:26px 20px 8px}
+.hero .kicker{font-size:14px;font-weight:700;letter-spacing:.4px;opacity:.95;margin-bottom:14px}
+.hero h1{font-size:36px;line-height:1.15;font-weight:800;margin-bottom:16px}
+.hero p{font-size:16px;line-height:1.7;opacity:.95;max-width:600px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 26px}
+.card{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.55);border-radius:20px;padding:22px 20px;margin:0 20px 16px;max-width:680px;backdrop-filter:blur(6px)}
+.card.narrow{margin-left:auto;margin-right:auto}
+label{display:block;font-weight:700;margin-bottom:10px;font-size:15px}
+input[type=text]{width:100%;padding:14px 16px;font-size:19px;border:none;border-radius:12px;outline:none;color:#1c2433;background:#fff}
+input[type=text]:focus{box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.hint{font-size:13px;opacity:.85;margin-top:8px}
+.result .big{font-size:26px;font-weight:800;text-transform:capitalize;line-height:1.4}
+.result .rp{margin-top:8px;font-size:17px;opacity:.92}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.stat{text-align:center}
+.stat .num{font-size:34px;font-weight:800}
+.stat .lbl{font-size:16px;margin-top:4px;opacity:.95}
+.examples{font-size:14px}
+.examples button{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;margin:3px}
+.examples button:hover{background:rgba(255,255,255,.4)}
+footer{font-size:13px;text-align:center;opacity:.8;margin-top:10px}
 button:active{transform:scale(.97)}
-.examples{font-size:14px;color:#5a6577}
-.examples button{background:none;border:none;color:#2563eb;font-size:14px;padding:2px 4px;cursor:pointer;text-decoration:underline}
-footer{font-size:13px;color:#8a94a6;text-align:center;margin-top:24px}
+@media(max-width:520px){.hero h1{font-size:29px}.topbar .pill{display:none}}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>Terbilang Rupiah</h1>
-  <p class="sub">Ubah angka menjadi kata Bahasa Indonesia dan format mata uang Rupiah. Cocok untuk kwitansi, invoice, dan dokumen resmi.</p>
-
-  <div class="card">
-    <label for="angka">Masukkan angka</label>
-    <input type="text" id="angka" inputmode="numeric" placeholder="contoh: 1500000" autocomplete="off">
-    <div class="hint">Hanya angka 0 sampai 999 triliun. Titik atau koma sebagai pemisah ribuan akan diabaikan.</div>
-  </div>
-
-  <div class="card">
-    <div class="result" id="hasil">
-      <div class="big" id="terbilang">—</div>
-      <div id="rupiah" style="margin-top:6px;color:#5a6577">—</div>
-    </div>
-    <div class="row">
-      <button class="btn-primary" id="btnCopy">Salin Terbilang</button>
-      <button class="btn-secondary" id="btnCopyRp">Salin Format Rp</button>
-    </div>
-  </div>
-
-  <div class="card examples">
-    Coba cepat:
-    <button data-n="50000">50.000</button> ·
-    <button data-n="125000">125.000</button> ·
-    <button data-n="1500000">1.500.000</button> ·
-    <button data-n="250000000">250.000.000</button> ·
-    <button data-n="1000000000000">1 triliun</button>
-  </div>
-
-  <footer>Terbilang Rupiah — open source (MIT)</footer>
+<div class="topbar">
+  <div class="brand"><div class="logo">Rp</div><span><b>TERBILANG</b> <i>RUPIAH</i></span></div>
+  <button class="pill pill-white" onclick="document.getElementById('angka').focus()">Mulai</button>
 </div>
+
+<div class="hero">
+  <div class="kicker">KONVERTER ANGKA KE KATA TERBAIK DI INDONESIA</div>
+  <h1>Terbilang Rupiah — Ubah Angka Jadi Kata</h1>
+  <p>Terbilang Rupiah adalah konverter angka ke kata Bahasa Indonesia terlengkap dan tercepat. Cocok untuk kwitansi, invoice, dan dokumen resmi — ketik angkanya, langsung jadi kata, tanpa daftar, tanpa server, gratis.</p>
+  <div class="actions">
+    <button class="pill pill-white" id="btnCopyTop">Salin Terbilang</button>
+    <button class="pill pill-grad" id="btnCopyRpTop">Salin Format Rp</button>
+  </div>
+</div>
+
+<div class="card narrow">
+  <label for="angka">Masukkan angka</label>
+  <input type="text" id="angka" inputmode="numeric" placeholder="contoh: 1500000" autocomplete="off">
+  <div class="hint">Hanya angka 0 sampai 999 triliun. Titik atau koma sebagai pemisah ribuan akan diabaikan.</div>
+</div>
+
+<div class="card narrow">
+  <div class="result" id="hasil">
+    <div class="big" id="terbilang">—</div>
+    <div class="rp" id="rupiah">—</div>
+  </div>
+  <div class="row">
+    <button class="pill pill-white" id="btnCopy">Salin Terbilang</button>
+    <button class="pill pill-grad" id="btnCopyRp">Salin Format Rp</button>
+  </div>
+</div>
+
+<div class="card narrow stat">
+  <div class="num">999 Triliun</div>
+  <div class="lbl">Maksimal Angka</div>
+</div>
+
+<div class="card narrow stat">
+  <div class="num">100%</div>
+  <div class="lbl">Gratis &amp; Tanpa Server</div>
+</div>
+
+<div class="card narrow examples">
+  Coba cepat:
+  <button data-n="50000">50.000</button>
+  <button data-n="125000">125.000</button>
+  <button data-n="1500000">1.500.000</button>
+  <button data-n="250000000">250.000.000</button>
+  <button data-n="1000000000000">1 triliun</button>
+</div>
+
+<footer>Terbilang Rupiah — open source (MIT)</footer>
 
 <script>
 const satuan = ["", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas"];
@@ -117,17 +150,20 @@ document.querySelectorAll(".examples button").forEach(b => {
   b.addEventListener("click", () => { input.value = b.dataset.n; update(); input.focus(); });
 });
 function salin(teks, tombol, labelAsal) {
+  if (!teks || teks === "—") return;
   navigator.clipboard.writeText(teks).then(() => {
     tombol.textContent = "Tersalin!";
     setTimeout(() => tombol.textContent = labelAsal, 1500);
   });
 }
-document.getElementById("btnCopy").addEventListener("click", e => {
-  if (elTerbilang.textContent !== "—") salin(elTerbilang.textContent, e.target, "Salin Terbilang");
-});
-document.getElementById("btnCopyRp").addEventListener("click", e => {
-  if (elRupiah.textContent !== "—") salin(elRupiah.textContent, e.target, "Salin Format Rp");
-});
+function bindCopy(id, getTeks, label) {
+  const btn = document.getElementById(id);
+  if (btn) btn.addEventListener("click", e => salin(getTeks(), e.target, label));
+}
+bindCopy("btnCopy", () => elTerbilang.textContent, "Salin Terbilang");
+bindCopy("btnCopyRp", () => elRupiah.textContent, "Salin Format Rp");
+bindCopy("btnCopyTop", () => elTerbilang.textContent, "Salin Terbilang");
+bindCopy("btnCopyRpTop", () => elRupiah.textContent, "Salin Format Rp");
 </script>
 </body>
 </html>
