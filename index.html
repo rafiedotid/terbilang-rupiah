@@ -130,7 +130,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
       <div class="field">
         <label for="angka">Jumlah (angka)</label>
         <input type="text" id="angka" inputmode="numeric" placeholder="1.500.000" autocomplete="off">
-        <div class="hint">0 sampai 999 triliun. Titik atau koma sebagai pemisah ribuan akan diabaikan.</div>
+        <div class="hint">Otomatis diformat dengan titik pemisah ribuan. Maksimal 999 triliun.</div>
       </div>
 
       <div class="tear"></div>
@@ -203,7 +203,23 @@ function terbilang(n) {
 const input = document.getElementById("angka");
 const elTerbilang = document.getElementById("terbilang");
 const elRupiah = document.getElementById("rupiah");
+function formatInput() {
+  const digits = input.value.replace(/[^0-9]/g, "");
+  if (!digits || digits.length > 15) return;
+  const formatted = Number(digits).toLocaleString("id-ID");
+  if (formatted === input.value) return;
+  const caret = input.selectionStart == null ? formatted.length : input.selectionStart;
+  const digitsBefore = input.value.slice(0, caret).replace(/[^0-9]/g, "").length;
+  input.value = formatted;
+  let pos = 0, seen = 0;
+  while (pos < formatted.length && seen < digitsBefore) {
+    if (/\d/.test(formatted[pos])) seen++;
+    pos++;
+  }
+  try { input.setSelectionRange(pos, pos); } catch (e) {}
+}
 function update() {
+  formatInput();
   const bersih = input.value.replace(/[^0-9]/g, "");
   elTerbilang.classList.remove("error");
   if (!bersih) {
