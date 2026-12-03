@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terbilang Rupiah — Ubah Angka Jadi Kata Bahasa Indonesia</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f6fb;color:#1c2433;min-height:100vh;padding:24px 16px}
+.container{max-width:640px;margin:0 auto}
+h1{font-size:26px;margin-bottom:6px}
+p.sub{color:#5a6577;margin-bottom:24px}
+.card{background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,30,60,.05)}
+label{display:block;font-weight:600;margin-bottom:8px}
+input[type=text]{width:100%;padding:12px 14px;font-size:18px;border:2px solid #cbd5e1;border-radius:10px;outline:none}
+input[type=text]:focus{border-color:#2563eb}
+.hint{font-size:13px;color:#7a8598;margin-top:6px}
+.result{font-size:18px;line-height:1.6}
+.result .big{font-size:22px;font-weight:700;color:#0f766e;text-transform:capitalize}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{padding:11px 18px;font-size:15px;font-weight:600;border:none;border-radius:10px;cursor:pointer}
+.btn-primary{background:#2563eb;color:#fff}
+.btn-secondary{background:#e8edf5;color:#1c2433}
+button:active{transform:scale(.97)}
+.examples{font-size:14px;color:#5a6577}
+.examples button{background:none;border:none;color:#2563eb;font-size:14px;padding:2px 4px;cursor:pointer;text-decoration:underline}
+footer{font-size:13px;color:#8a94a6;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Terbilang Rupiah</h1>
+  <p class="sub">Ubah angka menjadi kata Bahasa Indonesia dan format mata uang Rupiah. Cocok untuk kwitansi, invoice, dan dokumen resmi.</p>
+
+  <div class="card">
+    <label for="angka">Masukkan angka</label>
+    <input type="text" id="angka" inputmode="numeric" placeholder="contoh: 1500000" autocomplete="off">
+    <div class="hint">Hanya angka 0 sampai 999 triliun. Titik atau koma sebagai pemisah ribuan akan diabaikan.</div>
+  </div>
+
+  <div class="card">
+    <div class="result" id="hasil">
+      <div class="big" id="terbilang">—</div>
+      <div id="rupiah" style="margin-top:6px;color:#5a6577">—</div>
+    </div>
+    <div class="row">
+      <button class="btn-primary" id="btnCopy">Salin Terbilang</button>
+      <button class="btn-secondary" id="btnCopyRp">Salin Format Rp</button>
+    </div>
+  </div>
+
+  <div class="card examples">
+    Coba cepat:
+    <button data-n="50000">50.000</button> ·
+    <button data-n="125000">125.000</button> ·
+    <button data-n="1500000">1.500.000</button> ·
+    <button data-n="250000000">250.000.000</button> ·
+    <button data-n="1000000000000">1 triliun</button>
+  </div>
+
+  <footer>Terbilang Rupiah — open source (MIT)</footer>
+</div>
+
+<script>
+const satuan = ["", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas"];
+function terbilangRatusan(n) {
+  let s = "";
+  if (n >= 100) {
+    const r = Math.floor(n / 100);
+    s += (r === 1 ? "seratus" : satuan[r] + " ratus") + " ";
+    n %= 100;
+  }
+  if (n >= 12 && n < 20) { s += satuan[n - 10] + " belas "; }
+  else if (n === 10) { s += "sepuluh "; }
+  else if (n === 11) { s += "sebelas "; }
+  else if (n > 0) {
+    const p = Math.floor(n / 10), q = n % 10;
+    if (p > 0) s += satuan[p] + " puluh ";
+    if (q > 0) s += satuan[q] + " ";
+  }
+  return s;
+}
+function terbilang(n) {
+  if (n === 0) return "nol";
+  if (!Number.isSafeInteger(n) || n < 0 || n > 999999999999999) return "";
+  const skala = ["", "ribu", "juta", "miliar", "triliun"];
+  const bagian = [];
+  let i = 0;
+  while (n > 0) {
+    const g = n % 1000;
+    if (g > 0) {
+      let kata = terbilangRatusan(g).trim();
+      if (skala[i] === "ribu" && g === 1) kata = "seribu";
+      else if (skala[i]) kata += " " + skala[i];
+      bagian.unshift(kata);
+    }
+    n = Math.floor(n / 1000); i++;
+  }
+  return bagian.join(" ").replace(/\s+/g, " ").trim();
+}
+const input = document.getElementById("angka");
+const elTerbilang = document.getElementById("terbilang");
+const elRupiah = document.getElementById("rupiah");
+function update() {
+  const bersih = input.value.replace(/[^0-9]/g, "");
+  if (!bersih) { elTerbilang.textContent = "—"; elRupiah.textContent = "—"; return; }
+  const n = Number(bersih);
+  if (!Number.isSafeInteger(n) || n > 999999999999999) {
+    elTerbilang.textContent = "Angka terlalu besar (maks 999 triliun).";
+    elRupiah.textContent = "—"; return;
+  }
+  elTerbilang.textContent = terbilang(n) + " rupiah";
+  elRupiah.textContent = "Rp" + n.toLocaleString("id-ID");
+}
+input.addEventListener("input", update);
+document.querySelectorAll(".examples button").forEach(b => {
+  b.addEventListener("click", () => { input.value = b.dataset.n; update(); input.focus(); });
+});
+function salin(teks, tombol, labelAsal) {
+  navigator.clipboard.writeText(teks).then(() => {
+    tombol.textContent = "Tersalin!";
+    setTimeout(() => tombol.textContent = labelAsal, 1500);
+  });
+}
+document.getElementById("btnCopy").addEventListener("click", e => {
+  if (elTerbilang.textContent !== "—") salin(elTerbilang.textContent, e.target, "Salin Terbilang");
+});
+document.getElementById("btnCopyRp").addEventListener("click", e => {
+  if (elRupiah.textContent !== "—") salin(elRupiah.textContent, e.target, "Salin Format Rp");
+});
+</script>
+</body>
+</html>
