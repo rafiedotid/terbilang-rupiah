@@ -27,3 +27,5 @@ Ada juga tombol contoh cepat (50.000, 125.000, 1.500.000, 250.000.000, 1 triliun
 ## Lisensi
 
 MIT — lihat file `LICENSE`.
+
+Dibuat oleh [Mirai Pedia](https://mirai-pedia.com).
